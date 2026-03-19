@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Gemini AI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -60.6, "left": 223.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_red", "top": -42, "left": 407, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -42,
+      "left": 368.6,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 43.2,
+      "left": 364.25,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 41.8,
+      "left": 402.35,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:GND.3", "bb1:bn.1", "black", [ "v0" ] ],
+    [ "esp:18", "r_green:1", "green", [ "v-9.6", "h293.14" ] ],
+    [ "led_green:C", "bb1:bn.10", "black", [ "v0" ] ],
+    [ "esp:19", "r_red:1", "red", [ "v0" ] ],
+    [ "led_red:C", "bb1:bn.15", "black", [ "v0" ] ],
+    [ "led_red:A", "bb1:20t.b", "", [ "$bb" ] ],
+    [ "led_red:C", "bb1:19t.b", "", [ "$bb" ] ],
+    [ "led_green:A", "bb1:16t.b", "", [ "$bb" ] ],
+    [ "led_green:C", "bb1:15t.b", "", [ "$bb" ] ],
+    [ "r_green:1", "bb1:16b.h", "", [ "$bb" ] ],
+    [ "r_green:2", "bb1:16t.d", "", [ "$bb" ] ],
+    [ "r_red:1", "bb1:20b.h", "", [ "$bb" ] ],
+    [ "r_red:2", "bb1:20t.d", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
